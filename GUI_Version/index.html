@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard | Enterprise Cyber-Defense</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Premium Cyber UI Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Holographic Background Canvas -->
+    <canvas id="cyberCanvas"></canvas>
+
+    <!-- Overlay Grid for 3D depth -->
+    <div class="holographic-grid"></div>
+
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <h2>PHISHGUARD</h2>
+            </div>
+            
+            <nav class="nav-container">
+                <div class="nav-label">COMMAND MODULES</div>
+                <ul class="nav">
+                    <li class="active" data-target="view-dashboard">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 15v4a2 2 0 0 0 2 2h14v-4"></path><path d="M3 10v4h18v-4H3z"></path></svg>
+                        Threat Scanner
+                    </li>
+                    <li data-target="view-logs">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                        Network Telemetry
+                    </li>
+                    <li data-target="view-database">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                        Intelligence Hub
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="system-status glass-panel">
+                <div class="status-indicator"></div>
+                <div class="status-text">
+                    <span class="status-label">GLOBAL NODE</span>
+                    <span class="status-value">SECURE & ACTIVE</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Glass Top Bar -->
+            <header class="top-bar">
+                <div class="ticker-wrapper">
+                    <span class="ticker-badge">LIVE FEED</span>
+                    <div class="ticker-scroll">
+                        <div class="ticker-content">
+                            <span>[INFO] Payload definition updates downloaded successfully.</span>
+                            <span class="dot">//</span>
+                            <span style="color:var(--danger);">[WARN] High volume of credential harvesting detected in APAC region.</span>
+                            <span class="dot">//</span>
+                            <span style="color:var(--warning);">[BLOCK] Malicious domain flagged: secure-paypal-login.xyz</span>
+                            <span class="dot">//</span>
+                            <span>[INFO] Scanning definition updates downloaded successfully.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="clock" id="timeDisplay">00:00:00 IST</div>
+            </header>
+
+            <div class="views-wrapper">
+                
+                <!-- DASHBOARD VIEW -->
+                <section id="view-dashboard" class="view-section active">
+                    <div class="page-header">
+                        <h1>Advanced Payload Heuristics.</h1>
+                        <p>Analyze raw email bodies, external links, and malicious attachments instantly.</p>
+                    </div>
+
+                    <div class="grid-layout">
+                        <!-- Left Panel: Input -->
+                        <div class="glass-panel input-panel">
+                            <div class="panel-header">
+                                <h3>Data Ingestion Hub</h3>
+                                <div class="pulse-dot"></div>
+                            </div>
+                            
+                            <textarea id="emailInput" class="code-editor" placeholder="[!] AWAITING RAW HTML OR TEXT PAYLOAD...&#10;&#10;>> Paste suspicious email contents here...&#10;>> Example: 'URGENT: Your account will be suspended. Verify here: http://bit.ly/secure'"></textarea>
+                            
+                            <!-- Attachment Feature -->
+                            <div class="attachment-zone" id="dropZone">
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                                <div>
+                                    <span class="upload-title">Drop Attachment File Here</span>
+                                    <span class="upload-desc">or click to browse (.pdf, .exe, .js, .docx)</span>
+                                </div>
+                                <input type="file" id="fileInput" style="display: none;">
+                                <div id="fileReadout" class="file-readout" style="display:none;"></div>
+                            </div>
+
+                            <div class="button-row">
+                                <button class="btn btn-primary hologram-btn" id="analyzeBtn">
+                                    <span class="btn-text">INITIALIZE DEEP SCAN</span>
+                                </button>
+                                <button class="btn btn-secondary" id="clearBtn">CLEAR INPUT</button>
+                            </div>
+                        </div>
+
+                        <!-- Right Panel: Results -->
+                        <div class="glass-panel results-wrapper" id="resultsPanelWrapper">
+                            <div class="panel-header">
+                                <h3>Threat Assessment Matrix</h3>
+                                <div class="hex-icon"></div>
+                            </div>
+
+                            <!-- Radar Animation -->
+                            <div id="radarScanner" class="radar-box" style="display:none;">
+                                <div class="radar-hud">
+                                    <div class="radar-circle"></div>
+                                    <div class="crosshair vertical"></div>
+                                    <div class="crosshair horizontal"></div>
+                                </div>
+                                <div class="radar-text glitch-text">INTERROGATING PAYLOAD...</div>
+                            </div>
+
+                            <!-- Results display -->
+                            <div id="resultDisplay" class="result-content">
+                                <div class="score-display">
+                                    <div class="circular-chart-container">
+                                        <svg viewBox="0 0 36 36" class="circular-chart">
+                                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <path class="circle-progress" id="scorePath" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                            <text x="18" y="21.5" class="score-text" id="scoreText">0</text>
+                                        </svg>
+                                    </div>
+                                    <div class="threat-status neutral" id="statusLabel">SYSTEM IDLE</div>
+                                </div>
+
+                                <div class="vectors-box">
+                                    <div class="vectors-header">
+                                        <h4>Identified Signatures</h4>
+                                    </div>
+                                    <div id="indicatorList" class="vectors-list">
+                                        <div class="empty-vector">>> No payload ingested. <<</div>
+                                    </div>
+                                </div>
+
+                                <!-- Remediation Playbook -->
+                                <div class="remediation-box" id="remediationBox" style="display:none;">
+                                    <h4><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg> Defensive Playbook</h4>
+                                    <ul id="remediationSteps" class="playbook-steps">
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LOGS / TELEMETRY VIEW -->
+                <section id="view-logs" class="view-section">
+                    <div class="page-header flex-header">
+                        <div>
+                            <h1>Global Telemetry & Logs.</h1>
+                            <p>Real-time centralized threat tracking and SOC visualization.</p>
+                        </div>
+                        <button class="btn btn-outline" id="exportLogBtn">
+                            [ EXPORT JSON ]
+                        </button>
+                    </div>
+
+                    <!-- Visual Graph Dashboard -->
+                    <div class="telemetry-dashboard">
+                        <div class="glass-panel dash-card">
+                            <span class="stat-label">SCAN VOLUME (24H)</span>
+                            <span class="stat-number" id="statScanned">1,402</span>
+                            <div class="css-chart-bar">
+                                <div class="bar-fill blue" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div class="glass-panel dash-card">
+                            <span class="stat-label">THREATS NEUTRALIZED</span>
+                            <span class="stat-number threat" id="statBlocked">237</span>
+                            <div class="css-chart-bar">
+                                <div class="bar-fill red" style="width: 65%;"></div>
+                            </div>
+                        </div>
+                        <div class="glass-panel dash-card map-card">
+                            <span class="stat-label">TOP ORIGINS</span>
+                            <div class="origin-list">
+                                <div class="origin-item"><span>EU-WEST</span> <div class="bar-mini"><div style="width:80%; background:var(--primary);"></div></div></div>
+                                <div class="origin-item"><span>APAC-1</span> <div class="bar-mini"><div style="width:50%; background:var(--warning);"></div></div></div>
+                                <div class="origin-item"><span>US-EAST</span> <div class="bar-mini"><div style="width:20%; background:var(--safe);"></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel table-panel">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Origin Node</th>
+                                    <th>Timestamp (IST)</th>
+                                    <th>Severity Rank</th>
+                                    <th>Threat Score</th>
+                                    <th>SOC Action Taken</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsContainer">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- DATABASE VIEW -->
+                <section id="view-database" class="view-section">
+                    <div class="page-header">
+                        <h1>Intelligence Database.</h1>
+                        <p>Static signature engine mapping to known global malicious campaigns.</p>
+                    </div>
+                    <div class="glass-panel table-panel">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Campaign Alias</th>
+                                    <th>Target Vector</th>
+                                    <th>Known IOCs (Indicators of Compromise)</th>
+                                    <th>Risk Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="high-contrast">APT-29 "Cozy Bear" Fake Invoice</td>
+                                    <td>Financial Extortion</td>
+                                    <td>"invoice.exe", "payment_receipt.vbs", .scr payloads</td>
+                                    <td><span class="badge badge-danger">CRITICAL</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="high-contrast">IT Helpdesk Spoof</td>
+                                    <td>Credential Harvesting</td>
+                                    <td>"password reset", "unauthorized login", tinyurl.com</td>
+                                    <td><span class="badge badge-danger">CRITICAL</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="high-contrast">Executive "Whaling"</td>
+                                    <td>Wire Transfer Fraud</td>
+                                    <td>"urgent wire transfer", "confidential acquisition"</td>
+                                    <td><span class="badge badge-warning">ELEVATED</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="high-contrast">Crypto Ledger Scam</td>
+                                    <td>Seed Phrase Theft</td>
+                                    <td>"wallet suspended", fake .top domains, raw IPs</td>
+                                    <td><span class="badge badge-warning">ELEVATED</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
